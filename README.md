@@ -11,7 +11,7 @@ One image runs everywhere — Intel or AMD, single-node or sharded, one model or
 many — so there is no second image or inference stack to maintain.
 
 ```
-ghcr.io/leomylonas/llama-cpp-openvino:server
+ghcr.io/leomylonas/llama-cpp-openvino:latest
 ```
 
 ## Why
@@ -60,7 +60,7 @@ image):
 ```bash
 docker run --rm -p 8080:8080 \
   -v /path/to/models:/models \
-  ghcr.io/leomylonas/llama-cpp-openvino:server \
+  ghcr.io/leomylonas/llama-cpp-openvino:latest \
   --model /models/your-model.gguf --host 0.0.0.0 --port 8080
 ```
 
@@ -72,7 +72,7 @@ or llama-swap instead.
 ```bash
 docker run --rm -p 50052:50052 \
   --entrypoint /app/ggml-rpc-server \
-  ghcr.io/leomylonas/llama-cpp-openvino:server \
+  ghcr.io/leomylonas/llama-cpp-openvino:latest \
   --host 0.0.0.0 --port 50052 --cache
 ```
 
@@ -90,7 +90,7 @@ docker run --rm -p 8080:8080 \
   -v /path/to/config.yaml:/etc/llama-swap/config.yaml \
   -v /path/to/models:/models \
   --entrypoint /usr/local/bin/llama-swap \
-  ghcr.io/leomylonas/llama-cpp-openvino:server \
+  ghcr.io/leomylonas/llama-cpp-openvino:latest \
   --config /etc/llama-swap/config.yaml --listen :8080
 ```
 
@@ -102,7 +102,7 @@ sharded ones, keeping one model resident at a time with a keep-warm `ttl`.
 
 ```bash
 docker build --build-arg LLAMA_CPP_REF=b9873 \
-  -t ghcr.io/leomylonas/llama-cpp-openvino:server .
+  -t ghcr.io/leomylonas/llama-cpp-openvino:latest .
 ```
 
 Build args:
@@ -115,8 +115,8 @@ Build args:
 | `BUILD_JOBS` | `$(nproc)` | parallel compile jobs |
 
 CI (`.github/workflows/build.yml`) builds and pushes on every commit: the
-default branch publishes `:server` and `:latest`, every build also gets an
-immutable `:sha-<short>` tag, and other branches get a branch-named tag.
+default branch publishes `:latest`, every build gets an immutable `:sha-<short>`
+tag, and each branch gets a branch-named tag.
 
 ## Related projects
 

@@ -39,11 +39,7 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
-          # `server` + `latest` track the default branch (the tag the Helm chart
-          # consumes); every build also gets an immutable commit-SHA tag, and
-          # non-default branches get a branch-named tag.
           tags: |
-            type=raw,value=server,enable={{is_default_branch}}
             type=raw,value=latest,enable={{is_default_branch}}
             type=ref,event=branch
             type=sha,format=short

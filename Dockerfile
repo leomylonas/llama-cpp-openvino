@@ -18,7 +18,7 @@
 #
 # Build:
 #   docker build --build-arg LLAMA_CPP_REF=b9873 \
-#     -t ghcr.io/leomylonas/llama-cpp-openvino:server .
+#     -t ghcr.io/leomylonas/llama-cpp-openvino:latest .
 #
 # The OpenVINO runtime ships inside the image, so CPU inference needs no
 # host-level driver/device setup.
