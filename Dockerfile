@@ -17,7 +17,7 @@
 #   /usr/local/bin/llama-swap  on-demand model swapper (one OpenAI endpoint)
 #
 # Build:
-#   docker build --build-arg LLAMA_CPP_REF=b9873 \
+#   docker build --build-arg LLAMA_CPP_REF=d2e54583c7452353eb35d40431281f6ee984332f \
 #     -t ghcr.io/leomylonas/llama-cpp-openvino:latest .
 #
 # The OpenVINO runtime ships inside the image, so CPU inference needs no
@@ -26,13 +26,13 @@
 # ------------------------------------------------------------------------------
 # Builder — OpenVINO dev image carries headers + setupvars.sh
 # ------------------------------------------------------------------------------
-ARG OPENVINO_VERSION=2026.2.1
+ARG OPENVINO_VERSION=2026.4.0
 FROM openvino/ubuntu24_dev:${OPENVINO_VERSION} AS build
 
 # The dev image runs as the unprivileged "openvino" user; need root to build.
 USER root
 
-ARG LLAMA_CPP_REF=b9873
+ARG LLAMA_CPP_REF=d2e54583c7452353eb35d40431281f6ee984332f
 ARG BUILD_JOBS
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -41,8 +41,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
-RUN git clone --depth 1 --branch "${LLAMA_CPP_REF}" \
-        https://github.com/ggml-org/llama.cpp .
+RUN git init . && \
+    git remote add origin https://github.com/ggml-org/llama.cpp && \
+    git fetch --depth 1 origin "${LLAMA_CPP_REF}" && \
+    git checkout --detach FETCH_HEAD
 
 # Source the OpenVINO environment, then configure + build. LLAMA_CURL keeps the
 # server's --hf-* download support; GGML_RPC enables the rpc-server worker path.

@@ -40,9 +40,10 @@ confirm on your hardware.)
 | `/app/ggml-rpc-server` | RPC worker (holds offloaded layers for a sharded model) |
 | `/usr/local/bin/llama-swap` | On-demand model swapper — one endpoint, many models |
 
-Built against **OpenVINO 2026.2.1** with `-DGGML_OPENVINO=ON`, `-DGGML_RPC=ON`,
-`-DLLAMA_CURL=ON`. The OpenVINO runtime ships inside the image, so **CPU
-inference needs no host driver/device setup**.
+Built against **llama.cpp v0.5.0** (`d2e54583c7452353eb35d40431281f6ee984332f`)
+and **OpenVINO 2026.4.0** with `-DGGML_OPENVINO=ON`, `-DGGML_RPC=ON`, and
+`-DLLAMA_CURL=ON`. The OpenVINO runtime ships inside the image, so **CPU inference
+needs no host driver/device setup**.
 
 ## Usage
 
@@ -101,7 +102,7 @@ sharded ones, keeping one model resident at a time with a keep-warm `ttl`.
 ## Build
 
 ```bash
-docker build --build-arg LLAMA_CPP_REF=b9873 \
+docker build --build-arg LLAMA_CPP_REF=d2e54583c7452353eb35d40431281f6ee984332f \
   -t ghcr.io/leomylonas/llama-cpp-openvino:latest .
 ```
 
@@ -109,8 +110,8 @@ Build args:
 
 | Arg | Default | Purpose |
 |---|---|---|
-| `OPENVINO_VERSION` | `2026.2.1` | OpenVINO dev/runtime base image tag |
-| `LLAMA_CPP_REF` | `b9873` | llama.cpp git branch/tag to build |
+| `OPENVINO_VERSION` | `2026.4.0` | OpenVINO dev/runtime base image tag |
+| `LLAMA_CPP_REF` | `d2e54583c7452353eb35d40431281f6ee984332f` | llama.cpp v0.5.0 commit to build |
 | `LLAMA_SWAP_VERSION` | `v235` | llama-swap release to bundle |
 | `BUILD_JOBS` | `$(nproc)` | parallel compile jobs |
 
